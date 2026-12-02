@@ -1,5 +1,83 @@
 <ion-app>
-  <ion-menu contentId="main-content" side="start">
+  <div class="splash-overlay" *ngIf="showSplash">
+    <div class="splash-card">
+      <img src="assets/icons/icon-192x192.png" alt="SIMOBILE Logo" class="splash-logo" />
+      <h1>SIMOBILE</h1>
+      <p>Sistem Kasir Toko Makmur Jaya - Bu Marni</p>
+      <ion-spinner name="crescent" color="light"></ion-spinner>
+    </div>
+  </div>
+
+  <ion-content *ngIf="!fullname" class="ion-padding">
+    <div class="login-wrapper">
+      <div class="ion-text-center" style="margin-bottom: 20px;">
+        <img src="assets/icons/icon-192x192.png" alt="Logo SIMOBILE" style="width: 88px; height: 88px; border-radius: 18px;" />
+        <h1 style="margin: 10px 0 4px;">SIMOBILE</h1>
+        <p style="color: var(--ion-color-medium); margin: 0;">Aplikasi Kasir Multi-Cabang Bu Marni</p>
+      </div>
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Login Kasir / Pemilik</ion-card-title>
+          <ion-card-subtitle>Masuk untuk mengakses data toko & transaksi</ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-item>
+            <ion-input
+              label="Username"
+              labelPlacement="floating"
+              [(ngModel)]="username"
+              placeholder="admin / marni / kasir1">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Password"
+              labelPlacement="floating"
+              type="password"
+              [(ngModel)]="password"
+              placeholder="123456">
+            </ion-input>
+          </ion-item>
+
+          <ion-text color="danger" *ngIf="loginError">
+            <p style="padding: 8px 4px 0; font-size: 0.9em;">{{ loginError }}</p>
+          </ion-text>
+
+          <div class="ion-text-center" style="margin: 12px 0;" *ngIf="loadingLogin">
+            <ion-spinner name="crescent"></ion-spinner>
+          </div>
+
+          <ion-button
+            expand="block"
+            color="primary"
+            class="ion-margin-top"
+            [disabled]="loadingLogin"
+            (click)="login()">
+            {{ loadingLogin ? 'Memproses...' : 'Login' }}
+          </ion-button>
+
+          <ion-button
+            *ngIf="!isOnline"
+            expand="block"
+            fill="outline"
+            color="warning"
+            class="ion-margin-top"
+            (click)="enterOfflineMode()">
+            Masuk Mode Kasir Offline (Lihat Cache)
+          </ion-button>
+
+          <p style="font-size: 0.8em; color: var(--ion-color-medium); margin-top: 12px; text-align: center;">
+            Akun Demo: <b>marni</b> / <b>123456</b> atau <b>admin</b> / <b>123456</b>
+          </p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ion-content>
+
+  <ion-menu *ngIf="fullname" contentId="main-content" side="start">
     <ion-header>
       <ion-toolbar color="primary">
         <ion-title>SIMOBILE</ion-title>
@@ -7,10 +85,34 @@
     </ion-header>
     <ion-content>
       <ion-list>
+        <ion-item lines="full" color="light">
+          <ion-icon slot="start" name="person-circle-outline" color="primary"></ion-icon>
+          <ion-label>
+            <h2>{{ fullname }}</h2>
+            <p>{{ activeBranch }}</p>
+          </ion-label>
+        </ion-item>
+
         <ion-menu-toggle auto-hide="false">
           <ion-item routerLink="/tabs/dashboard" routerDirection="root">
             <ion-icon slot="start" name="home-outline"></ion-icon>
             <ion-label>Beranda</ion-label>
+          </ion-item>
+          <ion-item routerLink="/tabs/produk" routerDirection="root">
+            <ion-icon slot="start" name="cube-outline"></ion-icon>
+            <ion-label>Produk</ion-label>
+          </ion-item>
+          <ion-item routerLink="/keranjang" routerDirection="root">
+            <ion-icon slot="start" name="cart-outline"></ion-icon>
+            <ion-label>Keranjang Belanja</ion-label>
+          </ion-item>
+          <ion-item routerLink="/tabs/transaksi" routerDirection="root">
+            <ion-icon slot="start" name="receipt-outline"></ion-icon>
+            <ion-label>Riwayat Transaksi</ion-label>
+          </ion-item>
+          <ion-item routerLink="/tabs/cabang" routerDirection="root">
+            <ion-icon slot="start" name="map-outline"></ion-icon>
+            <ion-label>Lokasi Cabang (Peta)</ion-label>
           </ion-item>
           <ion-item routerLink="/pengaturan" routerDirection="root">
             <ion-icon slot="start" name="settings-outline"></ion-icon>
@@ -20,14 +122,25 @@
             <ion-icon slot="start" name="information-circle-outline"></ion-icon>
             <ion-label>Tentang Aplikasi</ion-label>
           </ion-item>
+          <ion-item routerLink="/offline" routerDirection="root">
+            <ion-icon slot="start" name="cloud-offline-outline"></ion-icon>
+            <ion-label>Status Mode Offline</ion-label>
+          </ion-item>
           <ion-item button (click)="logout()">
-            <ion-icon slot="start" name="log-out-outline"></ion-icon>
-            <ion-label>Logout</ion-label>
+            <ion-icon slot="start" name="log-out-outline" color="danger"></ion-icon>
+            <ion-label color="danger">Logout</ion-label>
           </ion-item>
         </ion-menu-toggle>
       </ion-list>
     </ion-content>
   </ion-menu>
-  
-  <ion-router-outlet id="main-content"></ion-router-outlet>
+
+  <div *ngIf="fullname" class="main-shell">
+    <div *ngIf="!isOnline" class="offline-global-banner" routerLink="/offline">
+      <ion-icon name="cloud-offline-outline"></ion-icon>
+      <span>Mode Offline Aktif - Menampilkan data cache IndexedDB</span>
+    </div>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </div>
 </ion-app>
+

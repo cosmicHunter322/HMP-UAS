@@ -8,53 +8,113 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <form [formGroup]="productForm" (ngSubmit)="updateProduct()">
-    <ion-item>
-      <ion-label position="floating">Nama Produk <ion-text color="danger">*</ion-text></ion-label>
-      <ion-input formControlName="name" type="text"></ion-input>
-    </ion-item>
-    <ion-note color="danger" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
-      Nama wajib diisi.
-    </ion-note>
+  <div class="ion-text-center ion-padding" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memproses data produk...</p>
+  </div>
 
-    <ion-item>
-      <ion-label position="floating">Harga Beli <ion-text color="danger">*</ion-text></ion-label>
-      <ion-input formControlName="buyPrice" type="number"></ion-input>
-    </ion-item>
-    <ion-note color="danger" *ngIf="productForm.get('buyPrice')?.invalid && productForm.get('buyPrice')?.touched">
-      Harga beli harus berupa angka > 0.
-    </ion-note>
+  <ion-card color="danger" *ngIf="errorMessage && !loading">
+    <ion-card-content>{{ errorMessage }}</ion-card-content>
+  </ion-card>
 
-    <ion-item>
-      <ion-label position="floating">Harga Jual <ion-text color="danger">*</ion-text></ion-label>
-      <ion-input formControlName="sellPrice" type="number"></ion-input>
-    </ion-item>
-    <ion-note color="danger" *ngIf="productForm.get('sellPrice')?.invalid && productForm.get('sellPrice')?.touched">
-      Harga jual harus berupa angka > 0.
-    </ion-note>
+  <div *ngIf="!errorMessage">
+    <ion-list>
+      <ion-item>
+        <ion-input
+          label="Nama Produk *"
+          labelPlacement="stacked"
+          [(ngModel)]="edit_name">
+        </ion-input>
+      </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Stok <ion-text color="danger">*</ion-text></ion-label>
-      <ion-input formControlName="stock" type="number"></ion-input>
-    </ion-item>
-    <ion-note color="danger" *ngIf="productForm.get('stock')?.invalid && productForm.get('stock')?.touched">
-      {{ productForm.get('stock')?.hasError('required') ? 'Stok wajib diisi.' : 'Stok harus bilangan bulat dan tidak boleh negatif.' }}
-    </ion-note>
+      <ion-item>
+        <ion-input
+          label="Harga Beli (Rp) *"
+          labelPlacement="stacked"
+          type="number"
+          [(ngModel)]="edit_buyPrice">
+        </ion-input>
+      </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Kategori</ion-label>
-      <ion-input formControlName="category" type="text"></ion-input>
-    </ion-item>
+      <ion-item>
+        <ion-input
+          label="Harga Jual (Rp) *"
+          labelPlacement="stacked"
+          type="number"
+          [(ngModel)]="edit_sellPrice">
+        </ion-input>
+      </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">URL Gambar</ion-label>
-      <ion-input formControlName="imageUrl" type="url" placeholder="https://picsum..."></ion-input>
-    </ion-item>
+      <ion-item>
+        <ion-input
+          label="Stok *"
+          labelPlacement="stacked"
+          type="number"
+          [(ngModel)]="edit_stock">
+        </ion-input>
+      </ion-item>
 
-    <ion-item *ngIf="productForm.get('imageUrl')?.value">
-      <ion-img [src]="productForm.get('imageUrl')?.value"></ion-img>
-    </ion-item>
+      <ion-item>
+        <ion-select label="Kategori" labelPlacement="stacked" [(ngModel)]="edit_category">
+          <ion-select-option *ngFor="let cat of categories" [value]="cat">
+            {{ cat }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
 
-    <ion-button expand="block" type="submit" color="success">Update Produk</ion-button>
-  </form>
+      <ion-item>
+        <ion-radio-group [(ngModel)]="imageType">
+          <ion-radio value="URL" justify="start" labelPlacement="end" style="margin-right: 16px;">
+            URL Gambar
+          </ion-radio>
+          <ion-radio value="Camera" justify="start" labelPlacement="end">
+            Ganti Foto Kamera
+          </ion-radio>
+        </ion-radio-group>
+      </ion-item>
+
+      <ion-item *ngIf="imageType === 'URL'">
+        <ion-input
+          label="URL Gambar"
+          labelPlacement="stacked"
+          type="url"
+          [(ngModel)]="edit_url">
+        </ion-input>
+      </ion-item>
+
+      <ion-item *ngIf="imageType === 'URL' && edit_url">
+        <ion-img
+          [src]="resolveImage(edit_url)"
+          style="width: 150px; height: 150px; object-fit: contain;">
+        </ion-img>
+      </ion-item>
+
+      <ion-item *ngIf="imageType === 'Camera'" lines="none">
+        <ion-button expand="block" color="secondary" (click)="captureImage()" style="width: 100%;">
+          <ion-icon slot="start" name="camera-outline"></ion-icon>
+          Ambil Foto Baru
+        </ion-button>
+      </ion-item>
+
+      <ion-text color="danger" *ngIf="cameraError">
+        <p class="ion-padding-horizontal" style="font-size: 0.9em;">{{ cameraError }}</p>
+      </ion-text>
+
+      <ion-item *ngIf="imageType === 'Camera' && base64">
+        <ion-img
+          [src]="base64"
+          style="width: 200px; height: 200px; object-fit: contain; margin: 8px auto;">
+        </ion-img>
+      </ion-item>
+    </ion-list>
+
+    <ion-button
+      expand="block"
+      color="success"
+      class="ion-margin-top"
+      [disabled]="loading"
+      (click)="updateProduct()">
+      {{ loading ? 'Menyimpan...' : 'Update Produk' }}
+    </ion-button>
+  </div>
 </ion-content>

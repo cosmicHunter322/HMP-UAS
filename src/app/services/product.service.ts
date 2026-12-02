@@ -1,7 +1,10 @@
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, Subject } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Product {
-  id: string;
+  id: number;
   name: string;
   buyPrice: number;
   sellPrice: number;
@@ -11,58 +14,102 @@ export interface Product {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ProductService {
-  private products: Product[] = [
-    { id: 'p1', name: 'Beras Mentik 5kg', buyPrice: 50000, sellPrice: 60000, stock: 20, category: 'Sembako', imageUrl: 'assets/produk/beras.jpg' },
-    { id: 'p2', name: 'Gula Pasir 1kg', buyPrice: 12000, sellPrice: 15000, stock: 50, category: 'Sembako', imageUrl: 'assets/produk/gula.jpg' },
-    { id: 'p3', name: 'Minyak Goreng 2L', buyPrice: 28000, sellPrice: 32000, stock: 15, category: 'Sembako', imageUrl: 'assets/produk/minyak.jpg' },
-    { id: 'p4', name: 'Telur Ayam 1kg', buyPrice: 22000, sellPrice: 26000, stock: 0, category: 'Sembako', imageUrl: 'assets/produk/telur.jpg' },
-    { id: 'p5', name: 'Kopi Kapal Api', buyPrice: 10000, sellPrice: 12500, stock: 40, category: 'Minuman', imageUrl: 'assets/produk/kopi.jpg' },
-    { id: 'p6', name: 'Teh Celup Sariwangi', buyPrice: 5000, sellPrice: 7000, stock: 35, category: 'Minuman', imageUrl: 'assets/produk/teh.jpg' },
-    { id: 'p7', name: 'Sabun Mandi Lifebuoy', buyPrice: 3000, sellPrice: 4500, stock: 60, category: 'Kebersihan', imageUrl: 'assets/produk/sabun.jpg' },
-    { id: 'p8', name: 'Shampo Clear 170ml', buyPrice: 18000, sellPrice: 22000, stock: 25, category: 'Kebersihan', imageUrl: 'assets/produk/shampo.jpg' },
-    { id: 'p9', name: 'Pasta Gigi Pepsodent', buyPrice: 8000, sellPrice: 10000, stock: 30, category: 'Kebersihan', imageUrl: 'assets/produk/odol.jpg' },
-    { id: 'p10', name: 'Indomie Goreng', buyPrice: 2500, sellPrice: 3500, stock: 100, category: 'Makanan', imageUrl: 'assets/produk/indomie.jpg' },
-  ];
+  // XAMPP lokal:
+  apiUrl = environment.apiUrl;
+  // Server ubaya.cloud:
+  // apiUrl = 'https://ubaya.cloud/hybrid/160424174/simobile/';
 
-  constructor() { }
+  syncTrigger = new Subject<void>();
 
-  getProducts() {
-    return this.products;
+  constructor(private http: HttpClient) {}
+
+  login(p_username: string, p_password: string): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/x-www-form-urlencoded',
+    });
+    const body = new URLSearchParams();
+    body.set('username', p_username);
+    body.set('password', p_password);
+
+    return this.http.post(this.apiUrl + 'login.php', body.toString(), { headers });
   }
 
-  getProductById(id: string): Product | undefined {
-    return this.products.find(p => p.id === id);
+  getProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(this.apiUrl + 'products.php');
   }
 
-  addProduct(product: Product) {
-    this.products.push(product);
+  getProductDetail(id: number): Observable<Product> {
+    return this.http.get<Product>(this.apiUrl + 'product_detail.php?id=' + id);
   }
 
-  updateProduct(updatedProduct: Product) {
-    const product = this.getProductById(updatedProduct.id);
-    if (product) {
-      product.name = updatedProduct.name;
-      product.buyPrice = updatedProduct.buyPrice;
-      product.sellPrice = updatedProduct.sellPrice;
-      product.stock = updatedProduct.stock;
-      product.category = updatedProduct.category;
-      product.imageUrl = updatedProduct.imageUrl;
-    }
+  addProduct(
+    p_name: string,
+    p_buyPrice: number,
+    p_sellPrice: number,
+    p_stock: number,
+    p_category: string,
+    p_imageUrl: string
+  ): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/x-www-form-urlencoded',
+    });
+    const body = new URLSearchParams();
+    body.set('name', p_name);
+    body.set('buyPrice', p_buyPrice.toString());
+    body.set('sellPrice', p_sellPrice.toString());
+    body.set('stock', p_stock.toString());
+    body.set('category', p_category);
+    body.set('imageUrl', p_imageUrl);
+
+    return this.http.post(this.apiUrl + 'new_product.php', body.toString(), { headers });
   }
 
-  updateStock(id: string, qty: number): boolean {
-    const product = this.getProductById(id);
-    if (!product || !Number.isInteger(qty) || qty <= 0 || product.stock < qty) {
-      return false;
-    }
-    product.stock -= qty;
-    return true;
+  updateProduct(
+    p_id: number,
+    p_name: string,
+    p_buyPrice: number,
+    p_sellPrice: number,
+    p_stock: number,
+    p_category: string,
+    p_imageUrl: string
+  ): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/x-www-form-urlencoded',
+    });
+    const body = new URLSearchParams();
+    body.set('id', p_id.toString());
+    body.set('name', p_name);
+    body.set('buyPrice', p_buyPrice.toString());
+    body.set('sellPrice', p_sellPrice.toString());
+    body.set('stock', p_stock.toString());
+    body.set('category', p_category);
+    body.set('imageUrl', p_imageUrl);
+
+    return this.http.post(this.apiUrl + 'update_product.php', body.toString(), { headers });
   }
 
-  getTotalProducts(): number {
-    return this.products.length;
+  deleteProduct(p_id: number): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/x-www-form-urlencoded',
+    });
+    const body = new URLSearchParams();
+    body.set('id', p_id.toString());
+
+    return this.http.post(this.apiUrl + 'delete_product.php', body.toString(), { headers });
+  }
+
+  uploadImage(p_name: string, p_base64: string): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/x-www-form-urlencoded',
+    });
+    const body = new URLSearchParams();
+    body.set('name', p_name);
+    body.set('base64', p_base64);
+
+    return this.http.post(this.apiUrl + 'upload_image.php', body.toString(), { headers });
   }
 }
+

@@ -1,58 +1,77 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/produk"></ion-back-button>
+      <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Detail Produk</ion-title>
+    <ion-title>Daftar Produk</ion-title>
     <ion-buttons slot="end">
-      <ion-button *ngIf="product" [routerLink]="['/edit-produk', product.id]">
-        <ion-icon name="create-outline"></ion-icon>
+      <ion-button routerLink="/keranjang">
+        <ion-icon name="cart-outline"></ion-icon>
+        <ion-badge color="secondary" *ngIf="cartCount > 0" style="margin-left: 4px;">
+          {{ cartCount }}
+        </ion-badge>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
+  <ion-toolbar color="primary">
+    <ion-searchbar [(ngModel)]="searchQuery" placeholder="Cari nama atau kategori barang..." animated="true"></ion-searchbar>
+  </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <div *ngIf="product; else notFound">
-    <div style="text-align: center; margin-bottom: 20px;">
-      <img [src]="product.imageUrl || 'assets/shapes.svg'" alt="Product Image"
-        style="max-width: 200px; border-radius: 10px;">
-    </div>
-
-    <ion-card>
-      <ion-card-header>
-        <ion-card-title>{{ product.name }}</ion-card-title>
-        <ion-card-subtitle>Kategori: {{ product.category }}</ion-card-subtitle>
-      </ion-card-header>
-      <ion-card-content>
-        <ion-list>
-          <ion-item>
-            <ion-label>Stok Sisa</ion-label>
-            <ion-badge color="primary">{{ product.stock }}</ion-badge>
-          </ion-item>
-          <ion-item>
-            <ion-label>Harga Beli</ion-label>
-            <ion-note slot="end">Rp {{ product.buyPrice | number }}</ion-note>
-          </ion-item>
-          <ion-item>
-            <ion-label>Harga Jual</ion-label>
-            <ion-note slot="end">Rp {{ product.sellPrice | number }}</ion-note>
-          </ion-item>
-          <ion-item>
-            <ion-label>Potensi Untung</ion-label>
-            <ion-note slot="end" color="success">Rp {{ (product.sellPrice - product.buyPrice) | number }}</ion-note>
-          </ion-item>
-        </ion-list>
-      </ion-card-content>
-    </ion-card>
-    <ion-button expand="block" color="secondary" [disabled]="product.stock <= 0" (click)="addToCart()">
-      Tambah ke Keranjang
-    </ion-button>
+<ion-content [fullscreen]="true">
+  <div class="ion-text-center ion-padding" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memuat daftar produk...</p>
   </div>
 
-  <ng-template #notFound>
-    <div style="text-align: center; margin-top: 50px;">
-      <h2>Produk tidak ditemukan!</h2>
-    </div>
-  </ng-template>
+  <ion-card color="warning" *ngIf="isFromCache && !loading">
+    <ion-card-content>
+      <strong>{{ cacheMessage }}</strong>
+      <p *ngIf="lastSync" style="margin: 4px 0 8px; font-size: 0.85em;">
+        Sinkronisasi terakhir: {{ lastSync | date:'medium' }}
+      </p>
+      <ion-button size="small" color="dark" fill="outline" (click)="syncNow()">
+        Sinkronkan Sekarang
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card color="danger" *ngIf="errorMessage && !loading">
+    <ion-card-content>
+      <p>{{ errorMessage }}</p>
+      <ion-button size="small" color="light" fill="outline" (click)="loadProducts()" style="margin-top: 8px;">
+        Coba Lagi
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list *ngIf="!loading">
+    <ion-item *ngFor="let p of filteredProducts">
+      <ion-thumbnail slot="start" (click)="goToDetail(p.id)" style="cursor: pointer;">
+        <img
+          [src]="resolveImage(p.imageUrl)"
+          (error)="$any($event.target).src='assets/shapes.svg'"
+          alt="Produk Gambar" />
+      </ion-thumbnail>
+      <ion-label (click)="goToDetail(p.id)" style="cursor: pointer;">
+        <h2>{{ p.name }}</h2>
+        <p>Stok: {{ p.stock }} | Kategori: {{ p.category }}</p>
+        <p>Harga: Rp {{ p.sellPrice | number }}</p>
+      </ion-label>
+      <ion-button slot="end" (click)="addToCart(p)" [disabled]="p.stock <= 0" color="secondary">
+        <ion-icon name="cart-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="!loading && filteredProducts.length === 0 && !errorMessage" class="ion-text-center ion-padding" style="color: gray; margin-top: 32px;">
+    <p>Tidak ada produk yang ditemukan.</p>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/tambah-produk" color="primary">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>
+

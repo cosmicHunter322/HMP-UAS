@@ -14,13 +14,32 @@
     </ion-toolbar>
   </ion-header>
 
+  <ion-card color="light" style="margin-bottom: 12px;">
+    <ion-card-content>
+      <strong>Cabang Aktif:</strong> {{ activeBranch }}
+    </ion-card-content>
+  </ion-card>
+
+  <div class="ion-text-center ion-padding" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memuat ringkasan data...</p>
+  </div>
+
+  <ion-card color="warning" *ngIf="offlineNotice">
+    <ion-card-content>{{ offlineNotice }}</ion-card-content>
+  </ion-card>
+
+  <ion-card color="danger" *ngIf="errorMessage">
+    <ion-card-content>{{ errorMessage }}</ion-card-content>
+  </ion-card>
+
   <ion-card color="success">
     <ion-card-header>
       <ion-card-subtitle>Ringkasan Hari Ini</ion-card-subtitle>
       <ion-card-title>Total Produk</ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <h1>{{ productService.getTotalProducts() }}</h1>
+      <h1>{{ totalProducts }}</h1>
     </ion-card-content>
   </ion-card>
 
@@ -30,7 +49,7 @@
       <ion-card-title>Transaksi Hari Ini</ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <h1>{{ transactionService.getTodayTotalTransactions() }}</h1>
+      <h1>{{ todayTransactions }}</h1>
     </ion-card-content>
   </ion-card>
 
@@ -40,7 +59,12 @@
       <ion-card-title>Produk Terlaris</ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <h2>{{ transactionService.getTopSellingProduct() }}</h2>
+      <h2>{{ topSellingProduct }}</h2>
     </ion-card-content>
   </ion-card>
+
+  <ion-button expand="block" color="primary" routerLink="/tabs/cabang" class="ion-margin-top">
+    <ion-icon slot="start" name="map-outline"></ion-icon>
+    Lihat Peta Lokasi Cabang
+  </ion-button>
 </ion-content>

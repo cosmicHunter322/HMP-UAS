@@ -8,20 +8,33 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-list *ngIf="transactionService.getTransactions().length > 0; else emptyTrx">
-    <ion-item *ngFor="let trx of transactionService.getTransactions()" [routerLink]="['/detail-transaksi', trx.id]" button>
+  <div class="ion-text-center ion-padding" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memuat riwayat transaksi...</p>
+  </div>
+
+  <ion-card color="danger" *ngIf="errorMessage && !loading">
+    <ion-card-content>
+      <p>{{ errorMessage }}</p>
+      <ion-button size="small" color="light" fill="outline" (click)="loadTransactions()" style="margin-top: 8px;">
+        Coba Lagi
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list *ngIf="!loading && transactions.length > 0">
+    <ion-item *ngFor="let trx of transactions" [routerLink]="['/detail-transaksi', trx.id]" button>
       <ion-label>
-        <h2>{{ trx.id }}</h2>
-        <p>{{ trx.date | date:'medium' }}</p>
+        <h2>{{ trx.transactionCode }}</h2>
+        <p>{{ trx.customer.name }} • {{ trx.customer.branchName }}</p>
+        <p>{{ trx.date | date:'medium' }} ({{ trx.items.length }} item • {{ trx.paymentMethod }})</p>
       </ion-label>
       <ion-note slot="end" color="primary">Rp {{ trx.total | number }}</ion-note>
     </ion-item>
   </ion-list>
 
-  <ng-template #emptyTrx>
-    <div style="text-align: center; margin-top: 50px; color: gray;">
-      <ion-icon name="receipt-outline" style="font-size: 64px;"></ion-icon>
-      <h2>Belum ada transaksi</h2>
-    </div>
-  </ng-template>
+  <div *ngIf="!loading && transactions.length === 0 && !errorMessage" style="text-align: center; margin-top: 50px; color: gray;">
+    <ion-icon name="receipt-outline" style="font-size: 64px;"></ion-icon>
+    <h2>Belum ada transaksi</h2>
+  </div>
 </ion-content>

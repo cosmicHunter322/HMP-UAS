@@ -12,8 +12,45 @@
   <ion-list>
     <ion-item>
       <ion-icon slot="start" name="moon-outline"></ion-icon>
-      <ion-label>Mode Gelap</ion-label>
+      <ion-label>Mode Gelap (Disimpan di Local Storage)</ion-label>
       <ion-toggle [checked]="isDarkMode" (ionChange)="toggleDarkMode($event)"></ion-toggle>
     </ion-item>
+
+    <ion-item>
+      <ion-icon slot="start" name="storefront-outline"></ion-icon>
+      <ion-select
+        label="Cabang Kasir Aktif"
+        labelPlacement="stacked"
+        [value]="selectedBranch"
+        (ionChange)="changeBranch($event)">
+        <ion-select-option *ngFor="let b of branchList" [value]="b">
+          {{ b }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
   </ion-list>
+
+  <ion-card class="ion-margin-top">
+    <ion-card-header>
+      <ion-card-subtitle>Cache Offline (IndexedDB - Dexie.js)</ion-card-subtitle>
+      <ion-card-title>Status Sinkronisasi</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Produk di IndexedDB:</strong> {{ cachedCount }} item</p>
+      <p>
+        <strong>Sinkronisasi Terakhir:</strong>
+        {{ lastSync ? (lastSync | date:'medium') : 'Belum pernah' }}
+      </p>
+
+      <ion-button
+        expand="block"
+        color="primary"
+        class="ion-margin-top"
+        [disabled]="syncing"
+        (click)="syncNow()">
+        <ion-spinner *ngIf="syncing" name="crescent" slot="start"></ion-spinner>
+        {{ syncing ? 'Menyinkronkan...' : 'Sinkronkan Data Sekarang' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

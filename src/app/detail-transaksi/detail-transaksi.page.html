@@ -8,34 +8,68 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <div *ngIf="transaction; else notFound">
+  <div class="ion-text-center ion-padding" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memuat detail transaksi (Nested JSON)...</p>
+  </div>
+
+  <ion-card color="danger" *ngIf="errorMessage && !loading">
+    <ion-card-content>{{ errorMessage }}</ion-card-content>
+  </ion-card>
+
+  <div *ngIf="transaction && !loading">
+    <!-- Info Header Transaksi -->
     <ion-card>
       <ion-card-header>
         <ion-card-subtitle>{{ transaction.date | date:'medium' }}</ion-card-subtitle>
-        <ion-card-title>{{ transaction.id }}</ion-card-title>
+        <ion-card-title>{{ transaction.transactionCode }}</ion-card-title>
       </ion-card-header>
-      
+      <ion-card-content>
+        <ion-badge color="primary">{{ transaction.paymentMethod }}</ion-badge>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Nested Object: Data Pelanggan & Cabang -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>Data Pelanggan (Nested JSON)</ion-card-subtitle>
+        <ion-card-title>{{ transaction.customer.name }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>No. HP:</strong> {{ transaction.customer.phone }}</p>
+        <p><strong>Cabang:</strong> {{ transaction.customer.branchName }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Nested Array: Daftar Item Produk -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Item Produk ({{ transaction.items.length }})</ion-card-title>
+      </ion-card-header>
       <ion-card-content>
         <ion-list>
           <ion-item *ngFor="let item of transaction.items">
+            <ion-thumbnail slot="start">
+              <img
+                [src]="resolveImage(item.imageUrl)"
+                (error)="$any($event.target).src='assets/shapes.svg'"
+                alt="Item" />
+            </ion-thumbnail>
             <ion-label>
-              <h2>{{ item.product.name }}</h2>
-              <p>{{ item.quantity }} x Rp {{ item.product.sellPrice | number }}</p>
+              <h2>{{ item.productName }}</h2>
+              <p>Kategori: {{ item.category }}</p>
+              <p>{{ item.quantity }} x Rp {{ item.price | number }}</p>
             </ion-label>
-            <ion-note slot="end">Rp {{ (item.quantity * item.product.sellPrice) | number }}</ion-note>
+            <ion-note slot="end" color="primary">
+              Rp {{ item.subtotal | number }}
+            </ion-note>
           </ion-item>
         </ion-list>
-        
+
         <h2 style="text-align: right; margin-top: 20px; font-weight: bold;">
           Total: Rp {{ transaction.total | number }}
         </h2>
       </ion-card-content>
     </ion-card>
   </div>
-
-  <ng-template #notFound>
-    <div style="text-align: center; margin-top: 50px;">
-      <h2>Transaksi tidak ditemukan!</h2>
-    </div>
-  </ng-template>
 </ion-content>

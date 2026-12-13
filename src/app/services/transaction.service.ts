@@ -1,66 +1,111 @@
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { CartItem } from './cart.service';
 
+export interface CustomerInfo {
+  name: string;
+  phone: string;
+  branchName: string;
+}
+
+export interface TransactionItemDetail {
+  productId: number;
+  productName: string;
+  category: string;
+  price: number;
+  quantity: number;
+  subtotal: number;
+  imageUrl: string;
+}
+
 export interface Transaction {
-  id: string;
-  date: Date;
-  items: CartItem[];
+  id: number;
+  transactionCode: string;
+  date: string;
   total: number;
+  paymentMethod: string;
+  customer: CustomerInfo;
+  items: TransactionItemDetail[];
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TransactionService {
-  private transactions: Transaction[] = [];
+  private apiUrl = environment.apiUrl;
 
-  constructor() { }
+  constructor(private http: HttpClient) {}
 
-  getTransactions() {
-    return this.transactions;
+  getTransactions(): Observable<Transaction[]> {
+    return this.http.get<Transaction[]>(this.apiUrl + 'transactions.php');
   }
 
-  addTransaction(items: CartItem[], total: number) {
-    const newTransaction: Transaction = {
-      id: 'TRX-' + new Date().getTime(),
-      date: new Date(),
-      items: items.map(item => ({
-        product: { ...item.product },
-        quantity: item.quantity
-      })),
-      total: total
-    };
-    this.transactions.unshift(newTransaction);
+  getTransactionDetail(id: number): Observable<Transaction> {
+    return this.http.get<Transaction>(this.apiUrl + 'transaction_detail.php?id=' + id);
   }
 
-  getTodayTotalTransactions(): number {
-    const today = new Date().toDateString();
-    return this.transactions.filter(t => t.date.toDateString() === today).length;
+  addTransaction(
+    customerName: string,
+    customerPhone: string,
+    branchName: string,
+    paymentMethod: string,
+    total: number,
+    cartItems: CartItem[]
+  ): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/x-www-form-urlencoded',
+    });
+
+    const itemsPayload = cartItems.map((item) => ({
+      productId: item.product.id,
+      productName: item.product.name,
+      category: item.product.category,
+      price: item.product.sellPrice,
+      quantity: item.quantity,
+      imageUrl: item.product.imageUrl,
+    }));
+
+    const body = new URLSearchParams();
+    body.set('customerName', customerName);
+    body.set('customerPhone', customerPhone);
+    body.set('branchName', branchName);
+    body.set('paymentMethod', paymentMethod);
+    body.set('total', total.toString());
+    body.set('items', JSON.stringify(itemsPayload));
+
+    return this.http.post(this.apiUrl + 'new_transaction.php', body.toString(), {
+      headers,
+    });
   }
 
-  getTopSellingProduct(): string {
+  calculateTodayCount(transactions: Transaction[]): number {
+    const today = new Date().toISOString().slice(0, 10);
+    return transactions.filter((t) => String(t.date).startsWith(today)).length;
+  }
+
+  calculateTopProduct(transactions: Transaction[]): string {
     const productCount: { [key: string]: number } = {};
     const productNames: { [key: string]: string } = {};
-    const today = new Date().toDateString();
-    this.transactions.filter(t => t.date.toDateString() === today).forEach(t => {
-      t.items.forEach(item => {
-        const id = item.product.id;
-        if (!productCount[id]) {
-          productCount[id] = 0;
+
+    transactions.forEach((t) => {
+      (t.items || []).forEach((item) => {
+        const key = String(item.productId || item.productName);
+        if (!productCount[key]) {
+          productCount[key] = 0;
         }
-        productCount[id] += item.quantity;
-        if (!productNames[id]) {
-          productNames[id] = item.product.name;
-        }
+        productCount[key] += Number(item.quantity) || 0;
+        productNames[key] = item.productName;
       });
     });
 
     let topProduct = 'Belum ada';
     let max = 0;
-    for (const id in productCount) {
-      if (productCount[id] > max) {
-        max = productCount[id];
-        topProduct = productNames[id];
+    for (const key in productCount) {
+      if (productCount[key] > max) {
+        max = productCount[key];
+        topProduct = productNames[key];
       }
     }
     return topProduct;

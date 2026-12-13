@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Product, ProductService } from './product.service';
+import { Product } from './product.service';
 
 export interface CartItem {
   product: Product;
@@ -7,44 +7,106 @@ export interface CartItem {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CartService {
+  private readonly STORAGE_KEY = 'simobile_cart';
   private cart: CartItem[] = [];
 
-  constructor(private productService: ProductService) { }
+  constructor() {
+    this.loadCart();
+  }
 
-  getCart() {
+  private loadCart() {
+    try {
+      const raw = localStorage.getItem(this.STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          this.cart = parsed;
+        }
+      }
+    } catch (e) {
+      console.error('Gagal membaca keranjang dari Local Storage:', e);
+      this.cart = [];
+    }
+  }
+
+  private saveCart() {
+    try {
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.cart));
+    } catch (e) {
+      console.error('Gagal menyimpan keranjang ke Local Storage:', e);
+    }
+  }
+
+  getCart(): CartItem[] {
     return this.cart;
   }
 
+  getTotalItemsCount(): number {
+    return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+  }
+
   addToCart(product: Product): boolean {
-    const currentProduct = this.productService.getProductById(product.id);
-    if (!currentProduct || currentProduct.stock <= 0) {
+    if (!product || product.stock <= 0) {
       return false;
     }
 
-    const existing = this.cart.find(item => item.product.id === product.id);
+    const existing = this.cart.find((item) => item.product.id === product.id);
     if (existing) {
-      if (existing.quantity >= currentProduct.stock) {
+      if (existing.quantity >= product.stock) {
         return false;
       }
       existing.quantity += 1;
+      existing.product = { ...product };
     } else {
-      this.cart.push({ product: currentProduct, quantity: 1 });
+      this.cart.push({ product: { ...product }, quantity: 1 });
     }
+    this.saveCart();
     return true;
   }
 
-  removeFromCart(productId: string) {
-    this.cart = this.cart.filter(item => item.product.id !== productId);
+  increaseQuantity(productId: number): boolean {
+    const existing = this.cart.find((item) => item.product.id === productId);
+    if (!existing) {
+      return false;
+    }
+    if (existing.quantity >= existing.product.stock) {
+      return false;
+    }
+    existing.quantity += 1;
+    this.saveCart();
+    return true;
+  }
+
+  decreaseQuantity(productId: number) {
+    const existing = this.cart.find((item) => item.product.id === productId);
+    if (!existing) {
+      return;
+    }
+    existing.quantity -= 1;
+    if (existing.quantity <= 0) {
+      this.removeFromCart(productId);
+    } else {
+      this.saveCart();
+    }
+  }
+
+  removeFromCart(productId: number) {
+    this.cart = this.cart.filter((item) => item.product.id !== productId);
+    this.saveCart();
   }
 
   getTotalPrice(): number {
-    return this.cart.reduce((total, item) => total + (item.product.sellPrice * item.quantity), 0);
+    return this.cart.reduce(
+      (total, item) => total + item.product.sellPrice * item.quantity,
+      0
+    );
   }
 
   clearCart() {
     this.cart = [];
+    this.saveCart();
   }
 }

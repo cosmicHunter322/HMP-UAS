@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Lokasi Cabang</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="getUserLocation()">
+        <ion-icon name="locate-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="ion-text-center ion-padding" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memuat peta lokasi cabang...</p>
+  </div>
+
+  <ion-card color="danger" *ngIf="errorMessage && !loading">
+    <ion-card-content>{{ errorMessage }}</ion-card-content>
+  </ion-card>
+
+  <div id="map"></div>
+
+  <ion-card color="success" *ngIf="selectedBranch" class="ion-margin-top">
+    <ion-card-header>
+      <ion-card-subtitle>Info Cabang Terpilih</ion-card-subtitle>
+      <ion-card-title>{{ selectedBranch.name }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Alamat:</strong> {{ selectedBranch.address }}</p>
+      <p><strong>Jam Operasional:</strong> {{ selectedBranch.open_hours }}</p>
+      <p><strong>Telepon:</strong> {{ selectedBranch.phone }}</p>
+      <p><strong>Koordinat:</strong> {{ selectedBranch.latitude }}, {{ selectedBranch.longitude }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list class="ion-margin-top">
+    <ion-list-header>
+      <ion-label>Daftar Cabang Toko Makmur Jaya ({{ branches.length }})</ion-label>
+    </ion-list-header>
+    <ion-item *ngFor="let branch of branches" button (click)="focusBranch(branch)">
+      <ion-icon slot="start" name="storefront-outline" color="primary"></ion-icon>
+      <ion-label>
+        <h2>{{ branch.name }}</h2>
+        <p>{{ branch.address }}</p>
+        <p>Jam Buka: {{ branch.open_hours }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Mode Offline</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="offline-box">
+    <ion-icon name="cloud-offline-outline" style="font-size: 72px; color: #ffc107;"></ion-icon>
+    <h1>{{ isOnline ? 'Koneksi Tersedia' : 'Anda Sedang Offline' }}</h1>
+    <p>
+      {{
+      isOnline
+      ? 'Koneksi internet telah kembali. Data produk siap disinkronkan dengan server.'
+      : 'Tidak ada koneksi internet saat ini. Anda tetap dapat melihat daftar produk terakhir yang tersimpan di
+      IndexedDB.'
+      }}
+    </p>
+
+    <ion-card style="width: 100%; max-width: 420px; text-align: left;">
+      <ion-card-content>
+        <p><strong>Status Jaringan:</strong> {{ isOnline ? 'Online' : 'Offline' }}</p>
+        <p><strong>Cache Produk (IndexedDB):</strong> {{ cachedCount }} produk</p>
+        <p>
+          <strong>Sinkronisasi Terakhir:</strong>
+          {{ lastSync ? (lastSync | date:'medium') : 'Belum pernah' }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button expand="block" color="primary" (click)="openCachedProducts()" style="width: 100%; max-width: 420px;">
+      Lihat Produk dari Cache Offline
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" color="dark" (click)="retryConnection()"
+      style="width: 100%; max-width: 420px; margin-top: 8px;">
+      Cek Ulang Koneksi & Sinkronkan
+    </ion-button>
+  </div>
+</ion-content>

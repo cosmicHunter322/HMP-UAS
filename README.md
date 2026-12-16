@@ -30,7 +30,7 @@ Aplikasi **SIMOBILE** (Sistem Kasir Mobile Toko Makmur Jaya - Bu Marni) dikemban
 ### 1. Menggunakan XAMPP (Lokal)
 1. Pastikan **Apache** dan **MySQL** di XAMPP sudah berjalan.
 2. Buka **phpMyAdmin** (`http://localhost/phpmyadmin`) dan impor file `api/database.sql` (akan otomatis membuat database `simobile_db`, tabel, dan data awal).
-3. Salin folder `api/` ke dalam `C:\xampp\htdocs\hybrid\simobile\`.
+3. Salin **isi** folder `api/` ke dalam `C:\xampp\htdocs\hybrid\simobile\`, lalu cek `http://localhost/hybrid/simobile/products.php` (harus menampilkan JSON produk).
 4. Pastikan konfigurasi di `src/environments/environment.ts` dan `src/environments/environment.prod.ts` mengarah ke:
    ```ts
    apiUrl: 'http://localhost/hybrid/simobile/'
@@ -75,6 +75,8 @@ Aplikasi **SIMOBILE** (Sistem Kasir Mobile Toko Makmur Jaya - Bu Marni) dikemban
 
 ## Panduan Instalasi & Menjalankan Frontend
 
+Kebutuhan: **Node.js 22.22.3+ atau 24.15+**, **Git**, dan **XAMPP** (PHP 8 & MySQL).
+
 ```bash
 # 1. Clone repository
 git clone https://github.com/cosmicHunter322/HMP-UAS.git
@@ -93,15 +95,15 @@ ionic serve
 
 Service Worker PWA hanya aktif pada build produksi:
 
-```bash
+```powershell
 # Build produksi PWA ke folder www/
 npm run build
 
-# Jalankan folder www/ menggunakan HTTP server (contoh: http-server)
-npx http-server www -p 8080 -c-1
+# Jalankan folder www/ menggunakan PHP bawaan XAMPP (Apache & MySQL tetap menyala untuk API)
+C:\xampp\php\php.exe -S localhost:8200 -t www
 ```
 
-Buka `http://localhost:8080` di browser:
+Buka `http://localhost:8200` di browser:
 1. Cek menu **Application -> Manifest** & **Service Workers** di DevTools untuk memastikan PWA aktif dan ikon Install tersedia.
 2. Muat halaman **Produk** saat online agar daftar produk tersimpan di **IndexedDB (`SimobileDatabase`)**.
 3. Matikan koneksi internet (atau aktifkan **Offline** pada DevTools -> Network): halaman **Produk** tetap menampilkan data dari IndexedDB, halaman `/offline` dapat diakses, dan saat koneksi dinyalakan kembali aplikasi otomatis melakukan sinkronisasi data.

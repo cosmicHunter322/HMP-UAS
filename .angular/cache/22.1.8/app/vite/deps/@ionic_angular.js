@@ -1,20 +1,22 @@
-import { $n as Output, Al as ɵɵinject, Dc as Injector, Do as ɵɵgetCurrentView, Ea as ɵɵcontentQuery, El as ɵɵdefineInjectable, En as ElementRef, Er as ViewContainerRef, Fc as NgZone, Fl as ɵɵresetView, Fn as Injectable, Hs as ɵɵtemplate, Il as ɵɵrestoreView, Lo as ɵɵinjectAttribute, Oo as ɵɵgetInheritedFactory, Qn as Optional, S as ViewChild, Wi as setClassMetadata, Xo as ɵɵloadQuery, Xt as APP_INITIALIZER, Yo as ɵɵlistener, Zo as ɵɵnextContext, _o as ɵɵelementContainer, a as ContentChildren, an as ChangeDetectionStrategy, as as ɵɵprojectionDef, bc as EventEmitter, bo as ɵɵelementEnd, ca as ɵɵInheritDefinitionFeature, cn as Component, da as ɵɵadvance, i as ContentChild, is as ɵɵprojection, kn as HostListener, lo as ɵɵdomElementContainerEnd, mc as DOCUMENT, nn as Attribute, no as ɵɵdefineDirective, oo as ɵɵdirectiveInject, os as ɵɵproperty, pl as makeEnvironmentProviders, pr as SkipSelf, r as ChangeDetectorRef, rl as forwardRef, sc as ɵɵviewQuery, sl as inject, to as ɵɵdefineComponent, tu as __decorate, ua as ɵɵProvidersFeature, uo as ɵɵdomElementContainerStart, vc as EnvironmentInjector, vs as ɵɵqueryRefresh, wn as Directive, xo as ɵɵelementStart } from "./core-GC7q_RMC.js";
-import { ct as Router, j as ActivatedRoute } from "./router-X9GUwMbM.js";
-import { M as NG_VALUE_ACCESSOR } from "./forms-C4aYpz1q.js";
-import { $ as h, A as J$4, B as en$1, C as e, D as D$3, E as C$9, F as V$3, G as sn, H as j$6, I as Y$4, J as o$10, K as v$13, L as _$3, M as O$8, N as Q$4, O as G$6, P as T$4, Q as a$19, R as an, S as Platform, T as B$5, U as nn$1, V as h$17, W as on, X as t$13, Y as r$28, Z as p$24, _ as IonModalToken, a as RouterLinkWithHrefDelegateDirective, at as d, b as ConfigToken, c as ValueAccessor, ct as DomController, d as IonRouterOutlet$1, et as n$15, f as provideComponentInputBinding, g as AngularDelegate, h as ProxyCmp$1, i as RouterLinkDelegateDirective, it as a, j as L$4, k as I$5, l as setIonicClasses, lt as fromEvent, m as IonModal$1, n as OverlayBaseController, nt as y$10, o as IonNav$1, ot as v$12, p as IonPopover$1, q as z$10, r as IonTabs$1, rt as P$5, s as IonBackButton$1, st as MenuController$1, t as IonicRouteStrategy, tt as o$11, v as NavParams, w as A$4, x as NavController, y as Config, z as dn } from "./routing-XRj5byrT.js";
-import { C as CommonModule, Nt as Location, V as NgIf, Z as NgTemplateOutlet } from "./common-Cwvxu5fs.js";
+import { $n as Output, Al as ɵɵinject, Dc as Injector, Do as ɵɵgetCurrentView, Ea as ɵɵcontentQuery, El as ɵɵdefineInjectable, En as ElementRef, Er as ViewContainerRef, Fc as NgZone, Fl as ɵɵresetView, Fn as Injectable, Hs as ɵɵtemplate, Il as ɵɵrestoreView, Lo as ɵɵinjectAttribute, Oo as ɵɵgetInheritedFactory, Qn as Optional, S as ViewChild, Wi as setClassMetadata, Xo as ɵɵloadQuery, Xt as APP_INITIALIZER, Yo as ɵɵlistener, Zo as ɵɵnextContext, _o as ɵɵelementContainer, a as ContentChildren, an as ChangeDetectionStrategy, as as ɵɵprojectionDef, bc as EventEmitter, bo as ɵɵelementEnd, ca as ɵɵInheritDefinitionFeature, cn as Component, da as ɵɵadvance, i as ContentChild, is as ɵɵprojection, kn as HostListener, lo as ɵɵdomElementContainerEnd, mc as DOCUMENT, nn as Attribute, no as ɵɵdefineDirective, oo as ɵɵdirectiveInject, os as ɵɵproperty, pl as makeEnvironmentProviders, pr as SkipSelf, r as ChangeDetectorRef, rl as forwardRef, sc as ɵɵviewQuery, sl as inject, to as ɵɵdefineComponent, ua as ɵɵProvidersFeature, uo as ɵɵdomElementContainerStart, vc as EnvironmentInjector, vs as ɵɵqueryRefresh, wn as Directive, xo as ɵɵelementStart } from "./core-CMKLbeEQ.js";
+import { or as __decorate } from "./zipWith-DrKACPkw.js";
+import { d as fromEvent } from "./esm5-DVjmaMpq.js";
+import { Y as NgTemplateOutlet, jt as Location, x as CommonModule, z as NgIf } from "./common-BUWSdKhD.js";
+import { NG_VALUE_ACCESSOR } from "./@angular_forms.js";
+import { ct as Router, j as ActivatedRoute } from "./router-CNJOdwI0.js";
+import { $ as h, A as J$4, B as en$1, C as e, D as D$3, E as C$9, F as V$3, G as sn, H as j$6, I as Y$4, J as o$10, K as v$13, L as _$3, M as O$8, N as Q$4, O as G$6, P as T$4, Q as a$19, R as an, S as Platform, T as B$5, U as nn$1, V as h$17, W as on, X as t$13, Y as r$28, Z as p$24, _ as IonModalToken, a as RouterLinkWithHrefDelegateDirective, at as d, b as ConfigToken, c as ValueAccessor, ct as DomController, d as IonRouterOutlet$1, et as n$15, f as provideComponentInputBinding, g as AngularDelegate, h as ProxyCmp$1, i as RouterLinkDelegateDirective, it as a, j as L$4, k as I$5, l as setIonicClasses, m as IonModal$1, n as OverlayBaseController, nt as y$10, o as IonNav$1, ot as v$12, p as IonPopover$1, q as z$10, r as IonTabs$1, rt as P$5, s as IonBackButton$1, st as MenuController$1, t as IonicRouteStrategy, tt as o$11, v as NavParams, w as A$4, x as NavController, y as Config, z as dn } from "./routing-Bm_0L-_-.js";
 import { _ as oe$1, c as Un, d as a$20, f as d$19, h as n$16, i as Lt, l as Y$5, n as J$5, o as Qt, r as Jn, s as Rt$1, t as A$5, u as Yn, x as z$11 } from "./p-BriaEJK8-Ct-bkoym.js";
 import { n as o$12, t as d$20 } from "./p-ZjP4CjeZ-BnW-oeAv.js";
-import { a as c$29, c as s$18, d as x$11, f as r, i as W$5, o as l$23, r as U$3, t as L$5, u as v$14 } from "./p-CVVUo4J1-CNeCukYw.js";
+import { a as c$29, c as s$18, d as x$11, f as r, i as W$5, o as l$23, r as U$3, t as L$5, u as v$14 } from "./p-CVVUo4J1-DCZ1AfYA.js";
 import { S as r$30, _ as u$19, a as d$21, b as x$12, c as j$7, d as n$17, f as o$13, g as s$19, h as r$29, i as c$30, l as l$24, m as q$4, n as _$4, o as f$24, p as p$25, r as b$17, s as h$18, t as E$6, u as m$23, v as v$15, y as w$11 } from "./p-DlUdjUlf-Ce_fbjmq.js";
-import { t as l } from "./p-BKxLivx4-B2R-7afq.js";
-import { n as r$1 } from "./p-CJgshb3W-DltaR8xy.js";
-import { r as h$19, t as n } from "./p-D0YpjgON-ChXLmYOV.js";
-import { t as o$14 } from "./p-q2WJ5Igc-sueKkt_m.js";
+import { t as l } from "./p-BKxLivx4-BSqfLggr.js";
+import { n as r$1 } from "./p-CJgshb3W-B0XDdIvU.js";
+import { r as h$19, t as n } from "./p-D0YpjgON-BpxJ7O_4.js";
+import { t as o$14 } from "./p-q2WJ5Igc-B_v0UiY3.js";
 import { a as f$25, c as l$25, d as p$26, f as r$31, l as m$24, p as u$20, r as d$22, s as i$8, t as a$21, u as n$18 } from "./p-B8HBLiYi-DfmT8SOs.js";
 import { n as t$14, r as r$32, t as e$11 } from "./p-BMPN55of-Bt4HbXz4.js";
-import "./p-D7-vHX0A-CuagsxSQ.js";
-import { t as e$12 } from "./p-BmVRXR1y-B5jgXKa7.js";
+import "./p-D7-vHX0A-UjvkcdV4.js";
+import { t as e$12 } from "./p-BmVRXR1y-BUBoiZCO.js";
 //#region node_modules/@ionic/core/components/p-hHmYLOfE.js
 /*!
 * (C) Ionic http://ionicframework.com - MIT License
@@ -479,7 +481,7 @@ var w$8 = Jn(class extends A$5 {
 		const t$22 = () => {
 			this.gestureOrAnimationInProgress = !0, this.swipeHandler && this.swipeHandler.onStart();
 		};
-		this.gesture = (await import("./p-yjLe0sN2-DdGkrpp6.js")).createSwipeBackGesture(this.el, (() => !this.gestureOrAnimationInProgress && !!this.swipeHandler && this.swipeHandler.canStart()), (() => t$22()), ((t) => this.ani?.progressStep(t)), ((t$21, i, s) => {
+		this.gesture = (await import("./p-yjLe0sN2-BdjAmjoI.js")).createSwipeBackGesture(this.el, (() => !this.gestureOrAnimationInProgress && !!this.swipeHandler && this.swipeHandler.canStart()), (() => t$22()), ((t) => this.ani?.progressStep(t)), ((t$21, i, s) => {
 			if (this.ani) {
 				this.ani.onFinish((() => {
 					this.gestureOrAnimationInProgress = !1, this.swipeHandler && this.swipeHandler.onEnd(t$21);
@@ -4461,8 +4463,8 @@ var d$15 = Jn(class extends A$5 {
 				const e = d(window, "ios") ? "ios" : "android";
 				import("./p-D4NOsSCE-vjyEZaG4.js").then(((t) => t.startInputShims(n$16, e)));
 			}
-			const t = await import("./p-q2WJ5Igc-sueKkt_m.js").then((n) => n.n), i = e || o$14();
-			n$16.getBoolean("hardwareBackButton", i) ? t.startHardwareBackButton() : (o$14() && a$20("[ion-app] - experimentalCloseWatcher was set to `true`, but hardwareBackButton was set to `false`. Both config options must be `true` for the Close Watcher API to be used."), t.blockHardwareBackButton()), "undefined" != typeof window && import("./p-D7-vHX0A-CuagsxSQ.js").then((n) => n.n).then(((e) => e.startKeyboardAssist(window))), import("./p-BmVRXR1y-B5jgXKa7.js").then((n) => n.n).then(((e) => this.focusVisible = e.startFocusVisible()));
+			const t = await import("./p-q2WJ5Igc-B_v0UiY3.js").then((n) => n.n), i = e || o$14();
+			n$16.getBoolean("hardwareBackButton", i) ? t.startHardwareBackButton() : (o$14() && a$20("[ion-app] - experimentalCloseWatcher was set to `true`, but hardwareBackButton was set to `false`. Both config options must be `true` for the Close Watcher API to be used."), t.blockHardwareBackButton()), "undefined" != typeof window && import("./p-D7-vHX0A-UjvkcdV4.js").then((n) => n.n).then(((e) => e.startKeyboardAssist(window))), import("./p-BmVRXR1y-BUBoiZCO.js").then((n) => n.n).then(((e) => this.focusVisible = e.startFocusVisible()));
 		}));
 	}
 	disconnectedCallback() {
@@ -10004,7 +10006,7 @@ var g$9 = Jn(class extends A$5 {
 		const { el: t } = this;
 		this.item = t.querySelector("ion-item"), this.contentEl = l$25(t), this.mutationObserver = r$16(t, "ion-item-option", (async () => {
 			await this.updateOptions();
-		})), await this.updateOptions(), this.gesture = (await import("./p-D0YpjgON-ChXLmYOV.js").then((n) => n.n)).createGesture({
+		})), await this.updateOptions(), this.gesture = (await import("./p-D0YpjgON-BpxJ7O_4.js").then((n) => n.n)).createGesture({
 			el: t,
 			gestureName: "item-swipe",
 			gesturePriority: 100,
@@ -10980,7 +10982,7 @@ var S$1 = Jn(class extends A$5 {
 	async connectedCallback() {
 		"undefined" != typeof customElements && null != customElements && await customElements.whenDefined("ion-menu"), void 0 === this.type && (this.type = n$16.get("menuType", "overlay"));
 		const t = void 0 !== this.contentId ? document.getElementById(this.contentId) : null;
-		null !== t ? (this.el.contains(t) && d$19("[ion-menu] - The \"contentId\" should refer to the main view's ion-content, not the ion-content inside of the ion-menu."), this.contentEl = t, t.classList.add("menu-content"), this.typeChanged(this.type, void 0), this.sideChanged(), p$24._register(this), this.menuChanged(), this.gesture = (await import("./p-D0YpjgON-ChXLmYOV.js").then((n) => n.n)).createGesture({
+		null !== t ? (this.el.contains(t) && d$19("[ion-menu] - The \"contentId\" should refer to the main view's ion-content, not the ion-content inside of the ion-menu."), this.contentEl = t, t.classList.add("menu-content"), this.typeChanged(this.type, void 0), this.sideChanged(), p$24._register(this), this.menuChanged(), this.gesture = (await import("./p-D0YpjgON-BpxJ7O_4.js").then((n) => n.n)).createGesture({
 			el: document,
 			gestureName: "menu-swipe",
 			gesturePriority: 30,
@@ -13109,7 +13111,7 @@ var O$2 = Jn(class extends A$5 {
 				} else this.state = 2, m$5(i, o, a);
 			}));
 		}, this.scrollEl.addEventListener("scroll", this.scrollListenerCallback);
-		const { createGesture: h } = await import("./p-D0YpjgON-ChXLmYOV.js").then((n) => n.n);
+		const { createGesture: h } = await import("./p-D0YpjgON-BpxJ7O_4.js").then((n) => n.n);
 		this.scrollEl && (this.gesture = h({
 			el: this.scrollEl,
 			gestureName: "refresher",
@@ -13133,7 +13135,7 @@ var O$2 = Jn(class extends A$5 {
 		null !== t$17 && null !== o && J$5((() => {
 			t$17.style.setProperty("animation", "none"), i.style.setProperty("animation-delay", "-655ms"), o.style.setProperty("animation-delay", "-655ms");
 		}));
-		const { createGesture: h } = await import("./p-D0YpjgON-ChXLmYOV.js").then((n) => n.n);
+		const { createGesture: h } = await import("./p-D0YpjgON-BpxJ7O_4.js").then((n) => n.n);
 		this.scrollEl && (this.gesture = h({
 			el: this.scrollEl,
 			gestureName: "refresher",
@@ -13194,7 +13196,7 @@ var O$2 = Jn(class extends A$5 {
 			const r = f$25(e);
 			if (this.scrollEl = await a$21(r ?? e), this.backgroundContentEl = await e.getBackgroundElement(), this.contentFullscreen = e.fullscreen, await g$6(this.el, v$12(this))) this.setupNativeRefresher(e);
 			else {
-				const { createGesture: r } = await import("./p-D0YpjgON-ChXLmYOV.js").then((n) => n.n);
+				const { createGesture: r } = await import("./p-D0YpjgON-BpxJ7O_4.js").then((n) => n.n);
 				if (!e.isConnected) return;
 				this.gesture = r({
 					el: e,
@@ -13731,7 +13733,7 @@ var u$4 = Jn(class extends A$5 {
 	}
 	async connectedCallback() {
 		const t = l$25(this.el);
-		t && (this.scrollEl = await a$21(t)), this.gesture = (await import("./p-D0YpjgON-ChXLmYOV.js").then((n) => n.n)).createGesture({
+		t && (this.scrollEl = await a$21(t)), this.gesture = (await import("./p-D0YpjgON-BpxJ7O_4.js").then((n) => n.n)).createGesture({
 			el: this.el,
 			gestureName: "reorder",
 			gesturePriority: 110,
@@ -17462,7 +17464,7 @@ var y$5 = Jn(class extends A$5 {
 		this.ionNavWillLoad.emit();
 	}
 	async componentDidLoad() {
-		this.didLoad = !0, this.rootChanged(), this.gesture = (await import("./p-yjLe0sN2-DdGkrpp6.js")).createSwipeBackGesture(this.el, this.canStart.bind(this), this.onStart.bind(this), this.onMove.bind(this), this.onEnd.bind(this)), this.swipeGestureChanged();
+		this.didLoad = !0, this.rootChanged(), this.gesture = (await import("./p-yjLe0sN2-BdjAmjoI.js")).createSwipeBackGesture(this.el, this.canStart.bind(this), this.onStart.bind(this), this.onMove.bind(this), this.onEnd.bind(this)), this.swipeGestureChanged();
 	}
 	connectedCallback() {
 		this.destroyed = !1;
@@ -21536,7 +21538,7 @@ var f = Jn(class extends A$5 {
 			upper: this.clampBounds(e.upper)
 		} : this.clampBounds(e), this.labelPlacement = "start", this.setupGesture = async () => {
 			const e = this.rangeSlider;
-			e && (this.gesture = (await import("./p-D0YpjgON-ChXLmYOV.js").then((n) => n.n)).createGesture({
+			e && (this.gesture = (await import("./p-D0YpjgON-BpxJ7O_4.js").then((n) => n.n)).createGesture({
 				el: e,
 				gestureName: "range",
 				gesturePriority: 100,
@@ -22569,7 +22571,7 @@ var u = Jn(class extends A$5 {
 	async componentDidLoad() {
 		this.segmentViewEl = this.getSegmentView(), this.setCheckedClasses(), f$24((() => {
 			this.scrollActiveButtonIntoView(!1);
-		})), this.gesture = (await import("./p-D0YpjgON-ChXLmYOV.js").then((n) => n.n)).createGesture({
+		})), this.gesture = (await import("./p-D0YpjgON-BpxJ7O_4.js").then((n) => n.n)).createGesture({
 			el: this.el,
 			gestureName: "segment",
 			gesturePriority: 100,
@@ -24326,7 +24328,7 @@ var y = Jn(class extends A$5 {
 	constructor(t) {
 		super(), !1 !== t && this.__registerHost(), this.__attachShadow(), this.ionChange = Qt(this, "ionChange", 7), this.ionFocus = Qt(this, "ionFocus", 7), this.ionBlur = Qt(this, "ionBlur", 7), this.inputId = "ion-tg-" + z++, this.inputLabelId = this.inputId + "-lbl", this.helperTextId = this.inputId + "-helper-text", this.errorTextId = this.inputId + "-error-text", this.lastDrag = 0, this.inheritedAttributes = {}, this.didLoad = !1, this.activated = !1, this.isInvalid = !1, this.name = this.inputId, this.checked = !1, this.disabled = !1, this.value = "on", this.enableOnOffLabels = n$16.get("toggleOnOffLabels"), this.labelPlacement = "start", this.required = !1, this.setupGesture = async () => {
 			const { toggleTrack: t } = this;
-			t && (this.gesture = (await import("./p-D0YpjgON-ChXLmYOV.js").then((n) => n.n)).createGesture({
+			t && (this.gesture = (await import("./p-D0YpjgON-BpxJ7O_4.js").then((n) => n.n)).createGesture({
 				el: t,
 				gestureName: "toggle",
 				gesturePriority: 100,

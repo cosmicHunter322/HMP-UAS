@@ -50,6 +50,11 @@ export class DetailTransaksiPage implements OnInit {
     });
   }
 
+  // Ganti ke gambar bawaan jika gambar gagal dimuat
+  onImageError(event: any) {
+    event.target.src = 'assets/shapes.svg';
+  }
+
   resolveImage(url: string): string {
     if (!url) {
       return 'assets/shapes.svg';

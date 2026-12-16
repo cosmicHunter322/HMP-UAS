@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular/lazy';
-import { Subscription } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Product, ProductService } from '../services/product.service';
 import { CartService } from '../services/cart.service';
@@ -25,7 +24,10 @@ export class ProdukPage implements OnInit, OnDestroy {
   lastSync: string | null = null;
   cartCount: number = 0;
 
-  private syncSub?: Subscription;
+  // Dipanggil saat koneksi kembali online
+  private onOnline = () => {
+    this.loadProducts();
+  };
 
   constructor(
     private productService: ProductService,
@@ -37,14 +39,11 @@ export class ProdukPage implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.syncSub = this.productService.syncTrigger.subscribe(() => {
-      this.loadProducts();
-    });
-    this.loadProducts();
+    window.addEventListener('online', this.onOnline);
   }
 
   ngOnDestroy() {
-    this.syncSub?.unsubscribe();
+    window.removeEventListener('online', this.onOnline);
   }
 
   ionViewWillEnter() {
@@ -116,6 +115,11 @@ export class ProdukPage implements OnInit, OnDestroy {
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q)
     );
+  }
+
+  // Ganti ke gambar bawaan jika gambar gagal dimuat
+  onImageError(event: any) {
+    event.target.src = 'assets/shapes.svg';
   }
 
   resolveImage(url: string): string {

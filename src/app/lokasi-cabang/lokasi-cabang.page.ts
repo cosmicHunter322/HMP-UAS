@@ -13,7 +13,7 @@ export class LokasiCabangPage implements OnInit, OnDestroy {
   branches: Branch[] = [];
   selectedBranch: Branch | null = null;
   loading: boolean = false;
-  errorMessage: string = '';
+  cacheNotice: string = '';
 
   lat: number = -7.2975;
   lon: number = 112.7544;
@@ -48,29 +48,36 @@ export class LokasiCabangPage implements OnInit, OnDestroy {
 
   loadBranches() {
     this.loading = true;
-    this.errorMessage = '';
     this.cdr.markForCheck();
 
     this.branchService.getBranches().subscribe({
       next: (data) => {
-        this.branches = data;
-        if (data.length > 0 && !this.selectedBranch) {
-          this.selectedBranch = data[0];
+        if (data.length > 0) {
+          this.branchService.saveCache(data);
         }
-        this.loading = false;
-        this.cdr.markForCheck();
-
-        setTimeout(() => {
-          this.initializeMap();
-        }, 100);
+        this.cacheNotice = '';
+        this.showBranches(data);
       },
       error: (err) => {
         console.error('Gagal memuat cabang:', err);
-        this.loading = false;
-        this.errorMessage = 'Gagal memuat data lokasi cabang.';
-        this.cdr.markForCheck();
+        this.cacheNotice =
+          'Server tidak terjangkau: Menampilkan data cabang yang tersimpan di perangkat.';
+        this.showBranches(this.branchService.getCache());
       },
     });
+  }
+
+  showBranches(data: Branch[]) {
+    this.branches = data;
+    if (data.length > 0 && !this.selectedBranch) {
+      this.selectedBranch = data[0];
+    }
+    this.loading = false;
+    this.cdr.markForCheck();
+
+    setTimeout(() => {
+      this.initializeMap();
+    }, 100);
   }
 
   initializeMap() {

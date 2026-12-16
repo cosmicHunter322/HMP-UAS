@@ -33,7 +33,7 @@
     <div style="text-align: center; margin-bottom: 20px;">
       <img
         [src]="resolveImage(product.imageUrl)"
-        (error)="$any($event.target).src='assets/shapes.svg'"
+        (error)="onImageError($event)"
         alt="Product Image"
         style="max-width: 220px; border-radius: 10px;" />
     </div>

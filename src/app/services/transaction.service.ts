@@ -81,7 +81,11 @@ export class TransactionService {
   }
 
   calculateTodayCount(transactions: Transaction[]): number {
-    const today = new Date().toISOString().slice(0, 10);
+    // Pakai tanggal lokal (WIB). toISOString() memakai UTC sehingga salah sebelum jam 07.00.
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const today = `${now.getFullYear()}-${month}-${day}`;
     return transactions.filter((t) => String(t.date).startsWith(today)).length;
   }
 

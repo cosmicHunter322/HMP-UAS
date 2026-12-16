@@ -24,6 +24,15 @@ if ($name === "" || $buyPrice <= 0 || $sellPrice <= 0 || $stock < 0) {
     exit();
 }
 
+if (strlen($name) > 100 || strlen($imageUrl) > 255) {
+    echo json_encode([
+        "result" => "error",
+        "message" => "Nama produk maksimal 100 karakter dan URL gambar maksimal 255 karakter."
+    ]);
+    $conn->close();
+    exit();
+}
+
 $stmt = $conn->prepare(
     "INSERT INTO simobile_products (name, buy_price, sell_price, stock, category, image_url) VALUES (?, ?, ?, ?, ?, ?)"
 );

@@ -15,7 +15,14 @@ if ($id <= 0) {
 $stmt = $conn->prepare("DELETE FROM simobile_products WHERE id = ?");
 $stmt->bind_param("i", $id);
 
-if ($stmt->execute()) {
+$berhasil = $stmt->execute();
+
+if ($berhasil && $stmt->affected_rows === 0) {
+    echo json_encode([
+        "result" => "error",
+        "message" => "Produk tidak ditemukan"
+    ]);
+} else if ($berhasil) {
     echo json_encode([
         "result" => "success",
         "message" => "Produk berhasil dihapus"

@@ -52,7 +52,7 @@
             <ion-thumbnail slot="start">
               <img
                 [src]="resolveImage(item.imageUrl)"
-                (error)="$any($event.target).src='assets/shapes.svg'"
+                (error)="onImageError($event)"
                 alt="Item" />
             </ion-thumbnail>
             <ion-label>

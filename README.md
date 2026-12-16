@@ -19,7 +19,7 @@ Aplikasi **SIMOBILE** (Sistem Kasir Mobile Toko Makmur Jaya - Bu Marni) dikemban
 3. **CRUD Produk via API**: Fitur Tambah (`new_product.php`), Ubah (`update_product.php`), Hapus (`delete_product.php`), dan Detail (`product_detail.php`) tersimpan langsung ke database MySQL.
 4. **Local Storage**: Menyimpan preferensi tema gelap/terang (`simobile_dark_mode`), cabang kasir aktif (`simobile_branch`), isi keranjang belanja (`simobile_cart`), dan sesi login (`app_username`, `app_fullname`).
 5. **Capacitor Camera Handling**: Fitur ambil/upload foto produk langsung dari kamera kasir menggunakan `@capacitor/camera` + `@ionic/pwa-elements` serta endpoint `upload_image.php`, lengkap dengan penanganan jika pengguna menolak izin kamera.
-6. **IndexedDB (Dexie.js) & Sinkronisasi Otomatis**: Menyimpan cache daftar produk di IndexedDB (`SimobileDatabase`) agar tetap tampil saat koneksi terputus, menyimpan antrean perubahan offline, dan melakukan sinkronisasi otomatis ketika koneksi internet kembali online.
+6. **IndexedDB (Dexie.js) & Sinkronisasi Otomatis**: Menyimpan cache daftar produk di IndexedDB (`SimobileDatabase`) agar tetap tampil saat koneksi terputus, dan mengambil ulang data produk terbaru dari server secara otomatis ketika koneksi internet kembali online. Tambah/ubah/hapus produk dan checkout tetap membutuhkan koneksi internet.
 7. **Progressive Web App (PWA)**: Dilengkapi `manifest.webmanifest`, ikon aplikasi berbagai ukuran (`72x72` s/d `512x512`), **Splash Screen** (layar pembuka saat launch + konfigurasi manifest), Service Worker (`ngsw-config.json`), serta halaman fallback offline (`/offline` dan `public/offline.html`).
 8. **Peta Cabang dengan Leaflet**: Menampilkan 3 lokasi cabang Toko Makmur Jaya di Surabaya pada peta interaktif Leaflet dengan marker yang dapat diklik untuk menampilkan popup info cabang (nama, alamat, jam operasional, telepon) serta pelacakan lokasi pengguna.
 
@@ -40,6 +40,14 @@ Aplikasi **SIMOBILE** (Sistem Kasir Mobile Toko Makmur Jaya - Bu Marni) dikemban
 1. Upload isi folder `api/` ke `/var/www/html/hybrid/[NRP]/simobile/` dan pastikan folder `images/` memiliki izin tulis (`chmod 777`).
 2. Impor tabel dari `api/database.sql` ke database `hybrid_[NRP]` melalui `http://ubaya.cloud/phpmyadmin` (abaikan 2 baris `CREATE DATABASE` / `USE simobile_db`).
 3. Sesuaikan kredensial MySQL di `api/koneksi.php` dan ubah `apiUrl` di `src/environments/environment.ts` & `environment.prod.ts`.
+
+### 3. Menjalankan di HP
+`localhost` di HP berarti HP itu sendiri, jadi API di laptop tidak akan terjangkau. Kamera dan Service Worker juga hanya aktif di `https://` (atau `localhost`). Untuk mencoba di HP:
+1. Upload backend ke hosting HTTPS (langkah 2), lalu isi `apiUrl` di `environment.prod.ts` dengan alamat hosting tersebut.
+2. Build dengan `--base-href` sesuai folder tujuan, lalu upload isi folder `www/`:
+   ```bash
+   npm run build -- --base-href /hybrid/[NRP]/simobile-app/
+   ```
 
 ### Daftar Endpoint API
 | Endpoint | Method | Keterangan |

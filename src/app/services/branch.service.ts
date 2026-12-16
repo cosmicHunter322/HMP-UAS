@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
-import { catchError, tap } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 export interface Branch {
@@ -54,24 +53,20 @@ export class BranchService {
   constructor(private http: HttpClient) {}
 
   getBranches(): Observable<Branch[]> {
-    return this.http.get<Branch[]>(this.apiUrl + 'branches.php').pipe(
-      tap((branches) => {
-        if (Array.isArray(branches) && branches.length > 0) {
-          localStorage.setItem(this.CACHE_KEY, JSON.stringify(branches));
-        }
-      }),
-      catchError(() => {
-        const raw = localStorage.getItem(this.CACHE_KEY);
-        if (raw) {
-          try {
-            return of(JSON.parse(raw) as Branch[]);
-          } catch {
-            return of(this.defaultBranches);
-          }
-        }
-        return of(this.defaultBranches);
-      })
-    );
+    return this.http.get<Branch[]>(this.apiUrl + 'branches.php');
+  }
+
+  saveCache(branches: Branch[]) {
+    localStorage.setItem(this.CACHE_KEY, JSON.stringify(branches));
+  }
+
+  // Data cabang terakhir dari server, atau data bawaan jika belum pernah tersimpan
+  getCache(): Branch[] {
+    const raw = localStorage.getItem(this.CACHE_KEY);
+    if (raw) {
+      return JSON.parse(raw);
+    }
+    return this.defaultBranches;
   }
 
   getDefaultBranchNames(): string[] {

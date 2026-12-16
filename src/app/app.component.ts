@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular/lazy';
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
-import { environment } from '../environments/environment';
+import { ProductService } from './services/product.service';
+import { DexieService } from './services/dexie.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Default,
@@ -23,7 +24,9 @@ export class AppComponent implements OnInit {
   showSplash: boolean = true;
 
   constructor(
-    private http: HttpClient,
+    private productService: ProductService,
+    private dex: DexieService,
+    private router: Router,
     private toastCtrl: ToastController,
     private cdr: ChangeDetectorRef
   ) {
@@ -40,23 +43,63 @@ export class AppComponent implements OnInit {
         this.cdr.markForCheck();
       });
 
-      window.addEventListener('online', async () => {
+      window.addEventListener('online', () => {
         this.isOnline = true;
         this.cdr.markForCheck();
-        const toast = await this.toastCtrl.create({
-          message: 'Koneksi kembali online! Menyinkronkan data produk otomatis...',
-          duration: 2500,
-          position: 'top',
-          color: 'success',
-        });
-        await toast.present();
+        this.syncProducts();
       });
+    }
+
+    if (this.fullname) {
+      this.openOfflinePageIfNoCache();
     }
 
     setTimeout(() => {
       this.showSplash = false;
       this.cdr.markForCheck();
     }, 1400);
+  }
+
+  // Dipanggil otomatis saat koneksi kembali: ambil produk terbaru lalu simpan ke IndexedDB.
+  // Halaman Dashboard dan Produk memuat ulang datanya sendiri saat event 'online'.
+  syncProducts() {
+    this.productService.getProducts().subscribe({
+      next: async (data) => {
+        await this.dex.saveProducts(data);
+        await this.showSyncToast(
+          `Koneksi kembali online! ${data.length} produk berhasil disinkronkan.`,
+          'success'
+        );
+      },
+      error: async (err) => {
+        console.error('Auto-sync gagal:', err);
+        await this.showSyncToast(
+          'Koneksi kembali online, tetapi server belum bisa dihubungi. Coba tombol Sinkronkan Sekarang.',
+          'warning'
+        );
+      },
+    });
+  }
+
+  async showSyncToast(message: string, color: string) {
+    const toast = await this.toastCtrl.create({
+      message,
+      duration: 2500,
+      position: 'top',
+      color,
+    });
+    await toast.present();
+  }
+
+  // Halaman fallback: dibuka jika aplikasi offline dan belum punya cache produk.
+  async openOfflinePageIfNoCache() {
+    if (this.isOnline) {
+      return;
+    }
+    const cached = await this.dex.getAllProducts();
+    if (cached.length === 0) {
+      this.router.navigate(['/offline']);
+    }
   }
 
   initializeApp() {
@@ -89,15 +132,8 @@ export class AppComponent implements OnInit {
     this.loadingLogin = true;
     this.cdr.markForCheck();
 
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/x-www-form-urlencoded',
-    });
-    const body = new URLSearchParams();
-    body.set('username', this.username.trim());
-    body.set('password', this.password);
-
-    this.http
-      .post(environment.apiUrl + 'login.php', body.toString(), { headers })
+    this.productService
+      .login(this.username.trim(), this.password)
       .subscribe({
         next: async (response: any) => {
           this.loadingLogin = false;
@@ -146,6 +182,7 @@ export class AppComponent implements OnInit {
     localStorage.setItem('app_fullname', this.fullname);
     this.loginError = '';
     this.cdr.markForCheck();
+    this.openOfflinePageIfNoCache();
   }
 
   logout() {
@@ -155,6 +192,7 @@ export class AppComponent implements OnInit {
 
     localStorage.removeItem('app_username');
     localStorage.removeItem('app_fullname');
+    localStorage.removeItem('simobile_branch');
     this.cdr.markForCheck();
   }
 }

@@ -58,6 +58,20 @@ export class KeranjangPage implements OnInit {
     this.cdr.markForCheck();
   }
 
+  // Ambil harga dan stok terbaru setelah transaksi berhasil maupun ditolak server.
+  refreshProducts() {
+    this.productService.getProducts().subscribe({
+      next: async (data) => {
+        this.cartService.updateProducts(data);
+        this.loadCart();
+        await this.dex.saveProducts(data);
+      },
+      error: (err) => {
+        console.error('Gagal memperbarui data produk:', err);
+      },
+    });
+  }
+
   async increaseQty(productId: number) {
     const ok = this.cartService.increaseQuantity(productId);
     if (!ok) {
@@ -133,9 +147,7 @@ export class KeranjangPage implements OnInit {
           if (res.result === 'success') {
             this.cartService.clearCart();
             this.loadCart();
-            this.productService.getProducts().subscribe((data) => {
-              this.dex.saveProducts(data);
-            });
+            this.refreshProducts();
 
             const toast = await this.toastCtrl.create({
               message: `Transaksi ${res.transactionCode} berhasil disimpan ke server!`,
@@ -147,6 +159,7 @@ export class KeranjangPage implements OnInit {
             this.router.navigate(['/tabs/transaksi']);
           } else {
             this.errorMessage = res.message || 'Transaksi gagal diproses.';
+            this.refreshProducts();
           }
           this.cdr.markForCheck();
         },

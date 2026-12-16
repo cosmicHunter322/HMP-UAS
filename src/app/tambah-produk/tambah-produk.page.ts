@@ -55,16 +55,10 @@ export class TambahProdukPage implements OnInit {
   async captureImage() {
     this.cameraError = '';
     try {
-      try {
-        const perm = await Camera.checkPermissions();
-        if (perm.camera === 'denied') {
-          const req = await Camera.requestPermissions({ permissions: ['camera'] });
-          if (req.camera === 'denied') {
-            await this.showCameraPermissionDeniedAlert();
-            return;
-          }
-        }
-      } catch (_) {}
+      if (await this.isCameraDenied()) {
+        await this.showCameraPermissionDeniedAlert();
+        return;
+      }
 
       const image = await Camera.getPhoto({
         quality: 60,
@@ -81,7 +75,8 @@ export class TambahProdukPage implements OnInit {
       if (
         errMsg.includes('denied') ||
         errMsg.includes('permission') ||
-        errMsg.includes('notallowed')
+        errMsg.includes('notallowed') ||
+        (await this.isCameraDenied())
       ) {
         await this.showCameraPermissionDeniedAlert();
       } else if (errMsg.includes('cancel') || errMsg.includes('closed')) {
@@ -93,6 +88,15 @@ export class TambahProdukPage implements OnInit {
         await this.showMessage('Kamera Gagal', this.cameraError);
       }
       this.cdr.markForCheck();
+    }
+  }
+
+  async isCameraDenied(): Promise<boolean> {
+    try {
+      const perm = await Camera.checkPermissions();
+      return perm.camera === 'denied';
+    } catch {
+      return false;
     }
   }
 
@@ -155,7 +159,7 @@ export class TambahProdukPage implements OnInit {
           this.cdr.markForCheck();
           await this.showMessage(
             'Error Upload Foto',
-            error.error?.error || error.message || 'Tidak dapat menghubungi server upload.'
+            error.error?.error || 'Gagal menghubungi server. Periksa koneksi internet lalu coba lagi.'
           );
         },
       });
@@ -203,7 +207,7 @@ export class TambahProdukPage implements OnInit {
           this.cdr.markForCheck();
           await this.showMessage(
             'Error Server',
-            error.error?.message || error.message || 'Gagal menyimpan produk ke server.'
+            error.error?.message || 'Gagal menghubungi server. Periksa koneksi internet lalu coba lagi.'
           );
         },
       });

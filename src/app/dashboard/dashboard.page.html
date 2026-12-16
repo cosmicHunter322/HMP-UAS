@@ -49,7 +49,7 @@
       <ion-card-title>Transaksi Hari Ini</ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <h1>{{ todayTransactions }}</h1>
+      <h1>{{ transactionsLoaded ? todayTransactions : '-' }}</h1>
     </ion-card-content>
   </ion-card>
 
@@ -59,7 +59,7 @@
       <ion-card-title>Produk Terlaris</ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <h2>{{ topSellingProduct }}</h2>
+      <h2>{{ transactionsLoaded ? topSellingProduct : '-' }}</h2>
     </ion-card-content>
   </ion-card>
 

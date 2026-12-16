@@ -50,7 +50,7 @@
       <ion-thumbnail slot="start" (click)="goToDetail(p.id)" style="cursor: pointer;">
         <img
           [src]="resolveImage(p.imageUrl)"
-          (error)="$any($event.target).src='assets/shapes.svg'"
+          (error)="onImageError($event)"
           alt="Produk Gambar" />
       </ion-thumbnail>
       <ion-label (click)="goToDetail(p.id)" style="cursor: pointer;">

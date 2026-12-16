@@ -1,6 +1,10 @@
 <?php
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
+date_default_timezone_set("Asia/Jakarta");
+
+// PHP 8 melempar exception saat query gagal. Dimatikan supaya error bisa dicek dengan if dan dikirim sebagai JSON.
+mysqli_report(MYSQLI_REPORT_OFF);
 
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
@@ -36,4 +40,5 @@ if ($conn->connect_error) {
 }
 
 $conn->set_charset("utf8mb4");
+$conn->query("SET time_zone = '+07:00'");
 ?>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ProductService } from '../services/product.service';
 import { TransactionService } from '../services/transaction.service';
 import { DexieService } from '../services/dexie.service';
@@ -10,7 +10,7 @@ import { DexieService } from '../services/dexie.service';
   styleUrls: ['./dashboard.page.scss'],
   standalone: false,
 })
-export class DashboardPage {
+export class DashboardPage implements OnInit, OnDestroy {
   totalProducts: number = 0;
   todayTransactions: number = 0;
   topSellingProduct: string = 'Belum ada';
@@ -19,6 +19,12 @@ export class DashboardPage {
   loading: boolean = false;
   errorMessage: string = '';
   offlineNotice: string = '';
+  transactionsLoaded: boolean = false;
+
+  // Dipanggil saat koneksi kembali online
+  private onOnline = () => {
+    this.loadDashboard();
+  };
 
   constructor(
     private productService: ProductService,
@@ -26,6 +32,14 @@ export class DashboardPage {
     private dex: DexieService,
     private cdr: ChangeDetectorRef
   ) {}
+
+  ngOnInit() {
+    window.addEventListener('online', this.onOnline);
+  }
+
+  ngOnDestroy() {
+    window.removeEventListener('online', this.onOnline);
+  }
 
   ionViewWillEnter() {
     this.activeBranch =
@@ -38,6 +52,7 @@ export class DashboardPage {
     this.loading = true;
     this.errorMessage = '';
     this.offlineNotice = '';
+    this.transactionsLoaded = false;
     this.cdr.markForCheck();
 
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
@@ -74,6 +89,7 @@ export class DashboardPage {
       next: (trxs) => {
         this.todayTransactions = this.transactionService.calculateTodayCount(trxs);
         this.topSellingProduct = this.transactionService.calculateTopProduct(trxs);
+        this.transactionsLoaded = true;
         this.cdr.markForCheck();
       },
       error: (err) => {

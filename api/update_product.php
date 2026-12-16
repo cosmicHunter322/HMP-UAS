@@ -25,6 +25,31 @@ if ($id <= 0 || $name === "" || $buyPrice <= 0 || $sellPrice <= 0 || $stock < 0)
     exit();
 }
 
+if (strlen($name) > 100 || strlen($imageUrl) > 255) {
+    echo json_encode([
+        "result" => "error",
+        "message" => "Nama produk maksimal 100 karakter dan URL gambar maksimal 255 karakter."
+    ]);
+    $conn->close();
+    exit();
+}
+
+// affected_rows bernilai 0 jika data tidak berubah, jadi keberadaan produk dicek lebih dulu.
+$stmtCek = $conn->prepare("SELECT id FROM simobile_products WHERE id = ?");
+$stmtCek->bind_param("i", $id);
+$stmtCek->execute();
+$produkAda = $stmtCek->get_result()->num_rows > 0;
+$stmtCek->close();
+
+if (!$produkAda) {
+    echo json_encode([
+        "result" => "error",
+        "message" => "Produk tidak ditemukan"
+    ]);
+    $conn->close();
+    exit();
+}
+
 $stmt = $conn->prepare(
     "UPDATE simobile_products SET name = ?, buy_price = ?, sell_price = ?, stock = ?, category = ?, image_url = ? WHERE id = ?"
 );

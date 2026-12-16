@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, Subject } from 'rxjs';
+import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 export interface Product {
@@ -21,8 +21,6 @@ export class ProductService {
   apiUrl = environment.apiUrl;
   // Server ubaya.cloud:
   // apiUrl = 'https://ubaya.cloud/hybrid/160424174/simobile/';
-
-  syncTrigger = new Subject<void>();
 
   constructor(private http: HttpClient) {}
 

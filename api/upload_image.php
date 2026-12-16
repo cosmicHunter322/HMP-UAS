@@ -50,7 +50,7 @@ if ($imageData === false) {
     sendResponse("fail", array("error" => "Format Base64 tidak valid"), 400);
 }
 
-$imageInfo = getimagesizefromstring($imageData);
+$imageInfo = @getimagesizefromstring($imageData);
 if ($imageInfo === false) {
     sendResponse("fail", array("error" => "File yang dikirim bukan gambar yang valid"), 400);
 }

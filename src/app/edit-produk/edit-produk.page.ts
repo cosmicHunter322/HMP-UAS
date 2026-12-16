@@ -94,18 +94,10 @@ export class EditProdukPage implements OnInit {
   async captureImage() {
     this.cameraError = '';
     try {
-      try {
-        const perm = await Camera.checkPermissions();
-        if (perm.camera === 'denied') {
-          const req = await Camera.requestPermissions({ permissions: ['camera'] });
-          if (req.camera === 'denied') {
-            this.cameraError =
-              'Izin akses kamera ditolak. Aktifkan izin kamera pada pengaturan browser/HP atau gunakan opsi URL Gambar.';
-            await this.showMessage('Izin Kamera Ditolak', this.cameraError);
-            return;
-          }
-        }
-      } catch (_) {}
+      if (await this.isCameraDenied()) {
+        await this.showCameraPermissionDeniedAlert();
+        return;
+      }
 
       const image = await Camera.getPhoto({
         quality: 60,
@@ -121,11 +113,10 @@ export class EditProdukPage implements OnInit {
       if (
         errMsg.includes('denied') ||
         errMsg.includes('permission') ||
-        errMsg.includes('notallowed')
+        errMsg.includes('notallowed') ||
+        (await this.isCameraDenied())
       ) {
-        this.cameraError =
-          'Izin akses kamera ditolak. Aktifkan izin kamera pada pengaturan browser/HP.';
-        await this.showMessage('Izin Kamera Ditolak', this.cameraError);
+        await this.showCameraPermissionDeniedAlert();
       } else if (errMsg.includes('cancel') || errMsg.includes('closed')) {
         this.cameraError = 'Pengambilan foto dibatalkan.';
       } else {
@@ -134,6 +125,22 @@ export class EditProdukPage implements OnInit {
       }
       this.cdr.markForCheck();
     }
+  }
+
+  async isCameraDenied(): Promise<boolean> {
+    try {
+      const perm = await Camera.checkPermissions();
+      return perm.camera === 'denied';
+    } catch {
+      return false;
+    }
+  }
+
+  async showCameraPermissionDeniedAlert() {
+    this.cameraError =
+      'Izin akses kamera ditolak. Aktifkan izin kamera pada pengaturan browser/HP atau gunakan opsi URL Gambar.';
+    this.cdr.markForCheck();
+    await this.showMessage('Izin Kamera Ditolak', this.cameraError);
   }
 
   async updateProduct() {
@@ -169,7 +176,7 @@ export class EditProdukPage implements OnInit {
         error: async (err) => {
           this.loading = false;
           this.cdr.markForCheck();
-          await this.showMessage('Error Upload', err.message || 'Gagal upload gambar.');
+          await this.showMessage('Error Upload', err.error?.error || 'Gagal menghubungi server. Periksa koneksi internet lalu coba lagi.');
         },
       });
     } else {

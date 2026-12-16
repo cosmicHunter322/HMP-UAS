@@ -45,7 +45,11 @@ export class CartService {
   }
 
   getTotalItemsCount(): number {
-    return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+    let total = 0;
+    for (const item of this.cart) {
+      total += item.quantity;
+    }
+    return total;
   }
 
   addToCart(product: Product): boolean {
@@ -99,10 +103,22 @@ export class CartService {
   }
 
   getTotalPrice(): number {
-    return this.cart.reduce(
-      (total, item) => total + item.product.sellPrice * item.quantity,
-      0
-    );
+    let total = 0;
+    for (const item of this.cart) {
+      total += item.product.sellPrice * item.quantity;
+    }
+    return total;
+  }
+
+  // Samakan harga dan stok di keranjang dengan data terbaru dari server.
+  updateProducts(products: Product[]) {
+    this.cart.forEach((item) => {
+      const latest = products.find((p) => p.id === item.product.id);
+      if (latest) {
+        item.product = { ...latest };
+      }
+    });
+    this.saveCart();
   }
 
   clearCart() {

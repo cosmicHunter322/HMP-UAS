@@ -18,8 +18,8 @@
     <p>Memuat peta lokasi cabang...</p>
   </div>
 
-  <ion-card color="danger" *ngIf="errorMessage && !loading">
-    <ion-card-content>{{ errorMessage }}</ion-card-content>
+  <ion-card color="warning" *ngIf="cacheNotice && !loading">
+    <ion-card-content>{{ cacheNotice }}</ion-card-content>
   </ion-card>
 
   <div id="map"></div>

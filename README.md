@@ -1,4 +1,4 @@
-# HMP-UAS — Aplikasi SIMOBILE (Multi-Cabang & Offline-Ready)
+# HMP-UAS Aplikasi SIMOBILE (Multi-Cabang & Offline-Ready)
 
 Aplikasi **SIMOBILE** (Sistem Kasir Mobile Toko Makmur Jaya - Bu Marni) dikembangkan menggunakan **Ionic Angular**, **Capacitor**, **Dexie.js (IndexedDB)**, **Leaflet**, **Angular PWA (`@angular/service-worker`)**, serta backend **PHP & MySQL REST API**.
 
